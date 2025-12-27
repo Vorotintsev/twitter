@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-box">
+        <h2>Создать аккаунт</h2>
+        <p class="auth-subtitle">Присоединяйтесь к сообществу прямо сейчас</p>
+        
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+            
+            {# Вывод ошибок формы, если они есть #}
+            {% if form.errors %}
+                <div class="form-errors">
+                    <p>Пожалуйста, исправьте ошибки ниже.</p>
+                </div>
+            {% endif %}
+
+            {# Стандартный вывод полей Django в виде параграфов #}
+            <div class="form-fields">
+                {{ form.as_p }}
+            </div>
+
+            <button type="submit" class="btn-submit">Зарегистрироваться</button>
+        </form>
+
+        <div class="auth-footer">
+            <span>Уже есть аккаунт?</span>
+            <a href="{% url 'login' %}">Войти</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

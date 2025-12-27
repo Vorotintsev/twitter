@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="feed">
+    <div class="feed-header">
+        <h2>Главная</h2>
+    </div>
+
+    {% for post in posts %}
+        {% include 'post_snippet.html' %}
+    {% empty %}
+        <div class="empty-state">
+            <p>Пока никто ничего не запостил.</p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

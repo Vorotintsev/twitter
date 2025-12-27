@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="cover-photo" style="background-image: url('{{ user_profile.cover.url }}'); background-size: cover; background-position: center; height: 200px;"></div>
+
+    <div class="profile-info-section">
+        <img src="{{ user_profile.avatar.url }}" class="profile-avatar-main">
+        
+        <div class="profile-actions">
+            {% if user == user_profile.user %}
+                <a href="{% url 'edit_profile' %}" class="btn-twitter-outline">Изменить профиль</a>
+            {% else %}
+                <form action="{% url 'follow' user_profile.user.username %}" method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn-twitter">
+                        {% if user_profile in user.profile.following.all %}Отписаться{% else %}Читать{% endif %}
+                    </button>
+                </form>
+            {% endif %}
+        </div>
+
+        <h2 class="profile-name">{{ user_profile.user.username }}</h2>
+        <p class="user-tag">@{{ user_profile.user.username }}</p>
+        
+        {% if user_profile.bio %}
+            <p class="profile-bio">{{ user_profile.bio }}</p>
+        {% endif %}
+
+        <div class="follow-stats">
+            <span class="stat-item"><strong>{{ user_profile.following.count }}</strong> в читаемых</span>
+            <span class="stat-item"><strong>{{ user_profile.followers.count }}</strong> читателей</span>
+        </div>
+    </div>
+
+    <div class="user-posts">
+        {% for post in user_posts %}
+            {% include 'post_snippet.html' %}
+        {% empty %}
+            <div class="empty-state">
+                <p>У пользователя пока нет постов.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,66 @@
+<div class="post-card">
+    <a href="{% url 'profile' post.author.username %}">
+        <img src="{{ post.author.profile.avatar.url }}" class="avatar">
+    </a>
+    
+    <div class="post-content">
+        <div class="post-header">
+            <a href="{% url 'profile' post.author.username %}" class="username">
+                {{ post.author.username }}
+            </a>
+            <span class="user-tag">@{{ post.author.username }}</span>
+            <span class="date">· {{ post.date_posted|date:"d M" }}</span>
+        </div>
+        
+        <p class="post-text">{{ post.content }}</p>
+        
+        {% if post.image %}
+            <img src="{{ post.image.url }}" class="post-img">
+        {% endif %}
+
+        <div class="post-footer">
+            <div class="action-item">
+                <span class="action-icon">💬</span> 
+                <span class="count">{{ post.comments.count }}</span>
+            </div>
+            
+            <a href="{% url 'post_like' post.pk %}" class="action-item {% if user in post.likes.all %}like-active{% endif %}">
+                <span class="action-icon">❤</span> 
+                <span class="count">{{ post.likes.count }}</span>
+            </a>
+
+            {% if user == post.author %}
+                <form action="{% url 'post_delete' post.pk %}" method="post" onsubmit="return confirm('Удалить пост?');" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="delete-btn">🗑</button>
+                </form>
+            {% endif %}
+        </div>
+
+        <div class="comments-section">
+            {% for comment in post.comments.all %}
+                <div class="comment" style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px;">
+                    <div>
+                        <a href="{% url 'profile' comment.author.username %}" class="comment-author">@{{ comment.author.username }}</a>
+                        <span class="comment-text">{{ comment.text }}</span>
+                    </div>
+
+                    {% if user == comment.author or user == post.author %}
+                        <form action="{% url 'delete_comment' comment.pk %}" method="post">
+                            {% csrf_token %}
+                            <button type="submit" class="delete-btn">✕</button>
+                        </form>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            {% if user.is_authenticated %}
+                <form action="{% url 'add_comment' post.pk %}" method="post" class="comment-form">
+                    {% csrf_token %}
+                    <input type="text" name="text" placeholder="Опубликовать ответ" required>
+                    <button type="submit">Ответить</button>
+                </form>
+            {% endif %}
+        </div>
+    </div>
+</div>

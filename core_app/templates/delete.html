@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <div class="form-container">
+        <h2>Удалить этот пост?</h2>
+        <p>"{{ post.content|truncatewords:10 }}"</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn-danger">Да, удалить</button>
+            <a href="{% url 'post_list' %}">Отмена</a>
+        </form>
+    </div>
+{% endblock %}

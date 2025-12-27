@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="feed-header">
+    <h2>Уведомления</h2>
+</div>
+
+<div class="notifications-list">
+    {% for n in notifications %}
+        <div class="post-card" style="padding: 20px; border-bottom: 1px solid var(--border-color); display: flex; gap: 10px; align-items: center;">
+            {% if n.sender.profile.avatar %}
+                <img src="{{ n.sender.profile.avatar.url }}" class="avatar-small" style="width: 40px; height: 40px;">
+            {% endif %}
+            
+            <div class="notification-info">
+                <strong>@{{ n.sender.username }}</strong> 
+                {% if n.notification_type == 'like' %}лайкнул ваш пост{% endif %}
+                {% if n.notification_type == 'follow' %}подписался на вас{% endif %}
+                {% if n.notification_type == 'comment' %}прокомментировал ваш пост{% endif %}
+                {% if n.notification_type == 'post' %}выложил новый пост{% endif %}
+                <span class="date" style="color: var(--text-muted); font-size: 14px;"> · {{ n.date|date:"d M" }}</span>
+            </div>
+        </div>
+    {% empty %}
+        <div class="empty-state" style="padding: 40px 20px; text-align: center; max-width: 400px; margin: 0 auto;">
+            <h2 style="font-size: 31px; font-weight: 800; margin-bottom: 8px;">Здесь пока ничего нет</h2>
+            <p style="color: var(--text-muted); font-size: 15px; line-height: 20px;">
+                Когда кто-то подпишется на вас или лайкнет ваш пост, вы увидите это здесь.
+            </p>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
